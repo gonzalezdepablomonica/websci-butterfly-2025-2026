@@ -19,8 +19,9 @@
 \setlist[enumerate]{leftmargin=1.2cm}
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{graphicx}   % <-- AÑADIDO para cargar imágenes
 \usepackage{booktabs}
-\usepackage{tabularx}
+\usepackage{xltabular}  % <-- AÑADIDO para tablas multipágina fluidas (sustituye a tabularx)
 \usepackage{array}
 \usepackage{float}
 \usepackage{xcolor}
@@ -161,12 +162,9 @@ El primer prototipo se centró exclusivamente en la edición más reciente (\tex
 
 \begin{figure}[H]
     \centering
-    \framebox{\parbox{0.82\textwidth}{\centering\vspace{1.2cm}
-    \textbf{Figura 1: Diagrama Mariposa -- Versión 1 (WebSci 2026)}\\
-    \small Archivo asociado: \texttt{mariposa\_websci\_2026.png}\\
-    \footnotesize (Umbrales: Verde $\ge 5.0$, Amarillo $\ge 1.0$; 8 verdes, 3 amarillos, 2 rojos)
-    \vspace{1.2cm}}}
+    \includegraphics[width=0.85\textwidth]{mariposa_websci_2026.png}
     \caption{Mapa de calor disciplinar correspondiente a la Versión 1 (solo edición WebSci 2026).}
+    \label{fig:mariposa_v1}
 \end{figure}
 
 \subsection{Versión 2: WebSci 2025--2026 en texto completo abierto}
@@ -180,12 +178,9 @@ Para ampliar la ventana temporal y acercarse al tamaño muestral de 2009--2011, 
 
 \begin{figure}[H]
     \centering
-    \framebox{\parbox{0.82\textwidth}{\centering\vspace{1.2cm}
-    \textbf{Figura 2: Diagrama Mariposa -- Versión 2 (WebSci 2025--2026, texto completo abierto)}\\
-    \small Archivo asociado: \texttt{mariposa\_websci\_2025\_2026.png}\\
-    \footnotesize (Umbrales: Verde $\ge 25.0$, Amarillo $\ge 5.0$; 3 verdes, 7 amarillos, 3 rojos)
-    \vspace{1.2cm}}}
+    \includegraphics[width=0.85\textwidth]{mariposa_websci_2025_2026.png}
     \caption{Mapa de calor disciplinar correspondiente a la Versión 2 (PDFs en abierto de 2025 y 2026).}
+    \label{fig:mariposa_v2}
 \end{figure}
 
 \subsection{Versión 3 (Final): WebSci 2025--2026 con el 100 \% de los títulos}
@@ -199,35 +194,44 @@ Para eliminar por completo el sesgo de acceso abierto y superar la pérdida de a
 
 \begin{figure}[H]
     \centering
-    \framebox{\parbox{0.82\textwidth}{\centering\vspace{1.2cm}
-    \textbf{Figura 3: Diagrama Mariposa -- Versión 3 Final (WebSci 2025--2026, 100 \% títulos)}\\
-    \small Archivo asociado: \texttt{mariposa\_titulos\_2025\_2026.png}\\
-    \footnotesize (Umbrales: Verde $\ge 15.0$, Amarillo $\ge 3.0$; 6 verdes, 5 amarillos, 2 rojos)
-    \vspace{1.2cm}}}
+    \includegraphics[width=0.85\textwidth]{mariposa_titulos_2025_2026.png}
     \caption{Mapa de calor disciplinar final obtenido a partir del 100 \% de los títulos de WebSci 2025--2026.}
+    \label{fig:mariposa_v3}
 \end{figure}
 
 \subsection{Comparativa metodológica entre las tres versiones}
 
 La Tabla~\ref{tab:comparativa_versiones} resume las diferencias en la construcción de los tres diagramas y cómo cada decisión metodológica afecta al resultado final.
 
-\begin{table}[H]
-\centering
-\small
-\begin{tabularx}{\textwidth}{>{\bfseries}p{2.5cm} X X X}
+{\small
+\begin{xltabular}{\textwidth}{>{\bfseries}p{2.5cm} X X X}
+\caption{Comparativa de las tres versiones metodológicas desarrolladas para WebSci 2025--2026.}
+\label{tab:comparativa_versiones} \\
 \toprule
 Criterio & Versión 1 (WebSci 2026) & Versión 2 (25--26 Full-text) & Versión 3 (25--26 Títulos) \\
 \midrule
+\endfirsthead
+
+\multicolumn{4}{c}{\tablename\ \thetable\ -- \textit{Continuación de la página anterior}} \\
+\toprule
+Criterio & Versión 1 (WebSci 2026) & Versión 2 (25--26 Full-text) & Versión 3 (25--26 Títulos) \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{4}{r}{\textit{Continúa en la página siguiente}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
 Datos usados & Solo edición 2026 (muestra de un año). & Texto completo de PDFs en abierto (2025 + 2026). & \textbf{100 \% de los títulos} de ambos \texttt{.bib} (2025 + 2026). \\[0.15cm]
 Regla y umbrales & \texttt{min\_hits=1}; Verde $\ge 5.0$, Amarillo $\ge 1.0$. & \texttt{min\_hits=3} (sin refs.); Verde $\ge 25.0$, Amarillo $\ge 5.0$. & \texttt{min\_hits=1}; Verde $\ge 15.0$, Amarillo $\ge 3.0$. \\[0.15cm]
 Ventaja principal & Visión rápida y focalizada en la última edición. & Máxima riqueza léxica dentro de cada artículo. & \textbf{Cobertura total sin sesgo} de muro de pago. \\[0.15cm]
 Limitación clave & Ventana corta; sobre-representa el bloque técnico (8 verdes). & Sesgo \textit{Open Access}: deja fuera artículos cerrados y hunde Ing. Web a rojo. & Menor densidad de palabras al analizar solo el título. \\[0.15cm]
 Disciplinas en verde & CS, IA, Mat., Ing. Web, Soc., Socio-cult., Pol., Medios. & Solo IA, Política y Gobernanza, y Medios. & \textbf{CS, IA, Sociología, Socio-cult., Política y Medios.} \\
-\bottomrule
-\end{tabularx}
-\caption{Comparativa de las tres versiones metodológicas desarrolladas para WebSci 2025--2026.}
-\label{tab:comparativa_versiones}
-\end{table}
+\end{xltabular}
+}
 
 % ==============================================================================
 \section{Evolución de las líneas de investigación: 2012 vs. 2025--2026}
@@ -235,22 +239,34 @@ Disciplinas en verde & CS, IA, Mat., Ing. Web, Soc., Socio-cult., Pol., Medios. 
 
 Al contrastar el mapa empírico de Hooper et al. (2009--2011) con los resultados de la versión final de 2025--2026, se observan transformaciones profundas tanto en el objeto de estudio como en el equilibrio entre disciplinas (Tabla~\ref{tab:evolucion_2012_2026}).
 
-\begin{table}[H]
-\centering
-\small
-\begin{tabularx}{\textwidth}{>{\bfseries}p{3.0cm} X X}
+{\small
+\begin{xltabular}{\textwidth}{>{\bfseries}p{3.0cm} X X}
+\caption{Evolución de las líneas de investigación en Web Science entre 2012 y 2025--2026.}
+\label{tab:evolucion_2012_2026} \\
 \toprule
 Dimensión & Web Science en 2012 (2009--2011) & Web Science en 2025--2026 \\
 \midrule
+\endfirsthead
+
+\multicolumn{3}{c}{\tablename\ \thetable\ -- \textit{Continuación de la página anterior}} \\
+\toprule
+Dimensión & Web Science en 2012 (2009--2011) & Web Science en 2025--2026 \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{3}{r}{\textit{Continúa en la página siguiente}} \\
+\endfoot
+
+\bottomrule
+\endlastfoot
+
 Foco técnico dominante & Web Semántica (RDF, Linked Open Data), búsqueda web y \textit{social tagging}. & \textbf{LLMs e IA generativa}, modelos multimodales, auditoría de sesgos y redes neuronales de grafos (GNNs). \\[0.15cm]
 Foco social dominante & Redes sociales tempranas (Twitter), capital social y \textit{open source}. & \textbf{Desinformación}, polarización, toxicidad, moderación de contenidos y dinámicas multiplataforma. \\[0.15cm]
 Disciplinas que crecen & Derecho y Economía estaban \textbf{ausentes (rojo)}; Medios y Socio-cultural eran parciales (amarillo). & \textbf{Derecho y Economía suben a amarillo}; \textbf{Medios y Socio-cultural suben a verde}. \\[0.15cm]
 Brechas y ausencias & Política faltaba en la mariposa; Biología en rojo y Ecología en amarillo. & \textbf{Política y Gobernanza} se consolida en verde; \textbf{Biología y Ecología} permanecen en rojo. \\
-\bottomrule
-\end{tabularx}
-\caption{Evolución de las líneas de investigación en Web Science entre 2012 y 2025--2026.}
-\label{tab:evolucion_2012_2026}
-\end{table}
+\end{xltabular}
+}
 
 En términos generales, el cambio más llamativo es el desplazamiento del centro de gravedad de la comunidad: hace catorce años el esfuerzo principal se concentraba en \textbf{construir y estructurar la Web} (estándares semánticos, datos enlazados y recuperación de información), mientras que en 2025--2026 el foco se ha movido hacia \textbf{auditar, gobernar y comprender el impacto sociotécnico} de las grandes plataformas y de la inteligencia artificial generativa.
 

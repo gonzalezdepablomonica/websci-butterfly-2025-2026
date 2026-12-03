@@ -1,0 +1,566 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+% ------------------------------------------------
+% 1. PAQUETES
+% ------------------------------------------------
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish]{babel}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta, positioning}
+\usepackage{amsmath}
+\usepackage{array}
+
+% ------------------------------------------------
+% 2. ESTILO
+% ------------------------------------------------
+
+\usetheme{Madrid}
+
+% Colores
+\definecolor{azulprincipal}{RGB}{31,65,99}
+\definecolor{azulclaro}{RGB}{225,235,245}
+\definecolor{gristexto}{RGB}{75,85,95}
+
+% Rojo teja discreto
+\definecolor{rojoacento}{RGB}{170,75,75}
+\definecolor{rojoclaro}{RGB}{245,232,232}
+
+\setbeamercolor{structure}{fg=azulprincipal}
+\setbeamercolor{frametitle}{bg=azulprincipal,fg=white}
+\setbeamercolor{title}{fg=white}
+
+% Bloques habituales en azul
+\setbeamercolor{block title}{bg=azulprincipal,fg=white}
+\setbeamercolor{block body}{bg=azulclaro,fg=black}
+
+% Bloques destacados en rojo
+\setbeamercolor{block title alerted}{bg=rojoacento,fg=white}
+\setbeamercolor{block body alerted}{bg=rojoclaro,fg=black}
+
+% Eliminar iconos de navegación
+\setbeamertemplate{navigation symbols}{}
+
+% Número de diapositiva
+\setbeamertemplate{footline}{
+  \hfill
+  \usebeamerfont{footline}
+  \insertframenumber
+  \hspace{0.3cm}
+  \vspace{0.2cm}
+}
+
+% ------------------------------------------------
+% 3. INFORMACIÓN DE PORTADA
+% ------------------------------------------------
+
+\title[Evolución de Web Science]{
+    Evolución de las líneas de investigación\\
+    en Web Science
+}
+
+\subtitle{Del mapa de 2012 a la actualidad (2025--2026)}
+
+\author{Mónica González de Pablo}
+
+\institute{
+    Web Science
+}
+
+\date{Diciembre de 2026}
+
+% ------------------------------------------------
+% 4. DOCUMENTO
+% ------------------------------------------------
+
+\begin{document}
+
+% ------------------------------------------------
+% PORTADA
+% ------------------------------------------------
+
+\begin{frame}[plain]
+    \titlepage
+\end{frame}
+
+% ------------------------------------------------
+% ÍNDICE
+% ------------------------------------------------
+
+\begin{frame}{Índice}
+    \tableofcontents
+\end{frame}
+
+% ================================================
+% BLOQUE 1. INTRODUCCIÓN
+% ================================================
+
+\section{Introducción}
+
+% ------------------------------------------------
+% 1. QUÉ ES WEB SCIENCE
+% ------------------------------------------------
+
+\begin{frame}{¿Qué es Web Science?}
+
+\begin{alertblock}{Idea principal}
+\footnotesize
+\textbf{Web Science} (nacida en 2006) estudia la Web como un fenómeno propio, y no solo como una herramienta técnica que funciona sobre Internet. Tiene un doble objetivo: \textbf{entender} cómo se comporta hoy y \textbf{diseñar} cómo debería evolucionar en el futuro.
+\end{alertblock}
+
+\vspace{0.25cm}
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.48\textwidth}
+\begin{block}{De la tecnología a los efectos reales}
+\footnotesize
+\begin{itemize}
+    \item \textbf{Escala micro (técnica):} Protocolos, enlaces y algoritmos diseñados por ingenieros.
+    \item \textbf{Escala macro (social):} Al interactuar millones de personas, surgen efectos imposibles de prever mirando solo el código (viralidad, bulos o burbujas informativas).
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{Tecnología y sociedad se moldean}
+\footnotesize
+\begin{itemize}
+    \item \textbf{Influencia mutua:} La Web cambia cómo vivimos y la sociedad moldea la Web (ej.: Wikipedia funciona tanto por su software como por las normas de su comunidad).
+    \item \textbf{Equilibrios difíciles:} Conviven ventajas y riesgos (libertad vs. desinformación, personalización vs. privacidad, crecimiento vs. sostenibilidad).
+\end{itemize}
+\end{block}
+\end{column}
+
+\end{columns}
+
+\vfill
+{\scriptsize \textcolor{gristexto}{Referencias: Berners-Lee et al. (2006); Hendler et al. (2008); Hall, Hendler \& Staab (2016); Berendt et al. (2020).}}
+
+\end{frame}
+
+% ------------------------------------------------
+% 2. MULTIDISCIPLINARIEDAD
+% ------------------------------------------------
+
+\begin{frame}{Una disciplina interdisciplinar}
+
+\footnotesize
+Como la Web une tecnología y comportamiento humano, no se puede entender desde una sola carrera: un cambio técnico provoca efectos sociales que, a su vez, exigen nuevas leyes, modelos económicos o soluciones de diseño.
+
+\vspace{0.25cm}
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.32\textwidth}
+\begin{block}{Área técnica y matemática}
+\footnotesize
+\begin{itemize}
+    \item Informática e Ingeniería Web (cómo se construye y escala).
+    \item Inteligencia Artificial y datos (búsqueda, recomendación, LLMs).
+    \item Matemáticas y redes (cómo se conectan páginas y personas).
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.32\textwidth}
+\begin{block}{Ciencias sociales y humanas}
+\footnotesize
+\begin{itemize}
+    \item Sociología y Psicología (confianza, conducta y polarización).
+    \item Economía y Medios (plataformas, mercados y noticias).
+    \item Derecho, Política y Ética (privacidad, normas y regulación).
+\end{itemize}
+\end{block}
+\end{column}
+
+\begin{column}{0.32\textwidth}
+\begin{block}{Naturaleza y entorno}
+\footnotesize
+\begin{itemize}
+    \item Biología y Ecología (ecosistemas digitales y evolución).
+    \item Sostenibilidad (consumo energético de la Web y la IA).
+    \item Entornos mixtos (convivencia de personas, sensores e IA).
+\end{itemize}
+\end{block}
+\end{column}
+
+\end{columns}
+
+\vspace{0.25cm}
+
+\begin{center}
+\footnotesize
+\textbf{Objetivo actual (Manifiestos 2016 y 2020):} Que estas áreas no trabajen por separado, sino que combinen sus métodos para entender, mejorar y regular la Web.
+\end{center}
+
+\end{frame}
+
+% ================================================
+% BLOQUE 2. EL MAPA DE INVESTIGACIÓN DE 2012
+% ================================================
+
+\section{El mapa de investigación de 2012}
+
+% ------------------------------------------------
+% 3. ESQUEMA DE WEB SCIENCE (2012)
+% ------------------------------------------------
+
+\begin{frame}{El diagrama de la mariposa en 2012 (Hooper et al.)}
+
+    \footnotesize
+    \textbf{Origen:} El \textit{Web Science Butterfly} (Shadbolt) nació para ilustrar la visión teórica del campo. En 2012, Hooper et al. lo convirtieron en un \textbf{mapa de calor empírico} con artículos de \textit{WebSci} (2009--2011) para medir la presencia real de cada disciplina.
+
+    \vspace{0.2cm}
+
+    \begin{columns}[c,onlytextwidth]
+
+        \begin{column}{0.53\textwidth}
+            \centering
+            \includegraphics[
+                width=\textwidth,
+                height=0.58\textheight,
+                keepaspectratio
+            ]{esquema-2012.jpeg}
+        \end{column}
+
+        \begin{column}{0.45\textwidth}
+            \footnotesize
+            \textbf{Presencia disciplinar real (2009--2011)}
+            \vspace{0.1cm}
+
+            \begin{itemize}
+                \item \textcolor{green!55!black}{\textbf{Verde (muy presentes):}} Informática, IA, Matemáticas y Sociología.
+                \item \textcolor{orange!85!black}{\textbf{Amarillo (parciales):}} Ingeniería Web, Psicología, Ecología, Socio-cultural y Medios.
+                \item \textcolor{red!75!black}{\textbf{Rojo (ausentes):}} Derecho, Economía y Biología.
+            \end{itemize}
+
+            \vspace{0.15cm}
+            \textbf{Limitaciones detectadas:} \textit{Política} y \textit{Educación} aparecen en los artículos pero faltan en el diagrama; \textit{Ciencia de Redes} queda infrarrepresentada, y \textit{Filosofía} y \textit{Negocios} están ausentes.
+        \end{column}
+
+    \end{columns}
+
+\end{frame}
+
+% ------------------------------------------------
+% 4. METODOLOGÍA DE HOOPER ET AL. (2012)
+% ------------------------------------------------
+
+\begin{frame}{¿Cómo se obtuvo el mapa de 2012? Metodología}
+
+\footnotesize
+Flujo semiautomático de \textbf{PLN y análisis de redes} aplicado por Hooper et al. (2012):
+
+\vspace{0.2cm}
+
+\begin{enumerate}
+    \item \textbf{Corpus:} 91 artículos de \textit{WebSci} 2009--2011 (solo 69 procesados; 22 sin resultados por fallos técnicos).
+    \item \textbf{Extracción (Saffron):} PLN con patrones de la taxonomía ACM $\rightarrow$ 236 tokens, filtrados a 96 presentes en $>2$ artículos.
+    \item \textbf{Limpieza (Google Refine):} Fusión de sinónimos y descarte de términos genéricos $\rightarrow$ \textbf{77 tópicos finales}.
+    \item \textbf{Red de tópicos (NodeXL):} Grafo de coocurrencia (6 clústeres) y \textit{betweenness centrality} para identificar tópicos puente.
+    \item \textbf{Mapa de calor:} Asignación cualitativa de tópicos a las 12 disciplinas (verde/amarillo/rojo) y contraste con la taxonomía WSSC.
+\end{enumerate}
+
+\vspace{0.2cm}
+
+\begin{alertblock}{Limitaciones metodológicas reconocidas en 2012}
+\footnotesize
+Sesgo hacia Informática (taxonomía ACM), pérdida de 22/91 artículos y mapeo tópico--disciplina manual y subjetivo (\textit{``unsophisticated''}).
+\end{alertblock}
+
+\end{frame}
+
+% ================================================
+% BLOQUE 3. NUEVA RÉPLICA Y EVOLUCIÓN (2025--2026)
+% ================================================
+
+\section{Metodología de réplica y progresión (2025--2026)}
+
+% ------------------------------------------------
+% 5. PROCEDIMIENTO SEGUIDO Y DIFERENCIAS CON 2012
+% ------------------------------------------------
+
+\begin{frame}{Nuevo procedimiento en Python y diferencias frente a 2012}
+
+\footnotesize
+Replicamos el flujo de Hooper et al. (2012) en Python sobre los registros oficiales de DBLP de \textbf{WebSci'25} y \textbf{WebSci'26}, introduciendo mejoras clave sobre sus limitaciones:
+
+\vspace{0.2cm}
+
+\begin{columns}[T,onlytextwidth]
+
+\begin{column}{0.48\textwidth}
+\begin{block}{Pipeline implementado en Python}
+\footnotesize
+\begin{enumerate}
+    \item \textbf{Recopilación:} Lectura automática de archivos \texttt{.bib} (DBLP) y descarga de PDFs en abierto vía API de OpenAlex (recortando \texttt{REFERENCES}).
+    \item \textbf{Extracción y limpieza:} Vocabulario controlado híbrido (15 tópicos normalizados con \textit{regex}).
+    \item \textbf{Red y centralidad:} Grafo de coocurrencia y \textit{betweenness centrality} en \texttt{NetworkX}.
+    \item \textbf{Visualización:} Mapa de calor automático en \texttt{Matplotlib}.
+\end{enumerate}
+\end{block}
+\end{column}
+
+\begin{column}{0.48\textwidth}
+\begin{block}{¿En qué difiere del método de 2012?}
+\footnotesize
+\begin{itemize}
+    \item \textbf{Sin sesgo informático:} Se sustituye Saffron (ACM) por un vocabulario híbrido (WSSC + corpus real) para captar Derecho, Economía, Medios y Política.
+    \item \textbf{Mapeo cuantitativo reproducible:} En lugar de asignación subjetiva, cada disciplina se puntúa como:
+    \[
+        \text{Score} = \sum \text{Frecuencia} + 10 \cdot \sum \text{Betweenness}
+    \]
+    \item \textbf{Topología actualizada:} Se añade el nodo \textbf{Politics \& Governance}, ausente en 2012.
+\end{itemize}
+\end{block}
+\end{column}
+
+\end{columns}
+
+\end{frame}
+
+% ------------------------------------------------
+% 6. MAPA DE PROGRESIÓN DE LAS 3 VERSIONES
+% ------------------------------------------------
+
+\begin{frame}{Progresión iterativa: ¿Por qué se hicieron tres versiones?}
+
+\footnotesize
+Al aplicar el pipeline sobre las actas reales, el acceso restringido de ACM (\textit{paywall}) nos llevó a evolucionar el experimento en \textbf{tres versiones sucesivas} hasta lograr cobertura total:
+
+\vspace{0.35cm}
+
+\centering
+\begin{tikzpicture}[
+    node distance=0.8cm,
+    box/.style={
+        rectangle, rounded corners=4pt, draw=azulprincipal, thick,
+        fill=azulclaro!60, text width=3.9cm, minimum height=2.5cm,
+        align=left, font=\scriptsize, inner sep=6pt
+    },
+    finalbox/.style={
+        rectangle, rounded corners=4pt, draw=rojoacento, very thick,
+        fill=rojoclaro!70, text width=3.9cm, minimum height=2.5cm,
+        align=left, font=\scriptsize, inner sep=6pt
+    },
+    arrow/.style={-{Stealth[length=3mm, width=2.2mm]}, very thick, azulprincipal}
+]
+
+\node[box] (v1) {
+    \textbf{\textcolor{azulprincipal}{Versión 1: WebSci 2026}}\\
+    \textbf{(Muestra inicial 2026)}\\[0.1cm]
+    $\bullet$ Primer prototipo centrado en la edición más reciente.\\
+    $\bullet$ \textbf{Problema:} Al intentar bajar PDFs completos, pocos son \textit{Open Access}.
+};
+
+\node[box, right=of v1] (v2) {
+    \textbf{\textcolor{azulprincipal}{Versión 2: 2025--2026}}\\
+    \textbf{(Texto completo abierto)}\\[0.1cm]
+    $\bullet$ Sumamos 2025 para ampliar la ventana temporal y el n.º de PDFs.\\
+    $\bullet$ \textbf{Problema:} Persiste el sesgo de acceso abierto (muestra incompleta).
+};
+
+\node[finalbox, right=of v2] (v3) {
+    \textbf{\textcolor{rojoacento}{Versión 3: 2025--2026}}\\
+    \textbf{(100 \% de los títulos)}\\[0.1cm]
+    $\bullet$ Usamos todos los títulos de ambos \texttt{.bib} (\texttt{min\_hits=1}).\\
+    $\bullet$ \textbf{Solución:} Cobertura total sin sesgo \textit{Open Access}.
+};
+
+\draw[arrow] (v1) -- (v2);
+\draw[arrow] (v2) -- (v3);
+
+\end{tikzpicture}
+
+\vspace{0.3cm}
+\begin{center}
+\footnotesize
+\textbf{Conclusión del proceso:} Comparar las tres versiones permite ver cómo cambian los resultados según la \textbf{profundidad textual} frente a la \textbf{cobertura del corpus}.
+\end{center}
+
+\end{frame}
+
+% ------------------------------------------------
+% 7. MAPA 1: WEBSCI 2026
+% ------------------------------------------------
+
+\begin{frame}{Versión 1: Diagrama Mariposa de WebSci 2026}
+
+\begin{columns}[c,onlytextwidth]
+
+    \begin{column}{0.58\textwidth}
+        \centering
+        \includegraphics[
+            width=\textwidth,
+            height=0.72\textheight,
+            keepaspectratio
+        ]{mariposa_websci_2026.png}
+    \end{column}
+
+    \begin{column}{0.40\textwidth}
+        \footnotesize
+        \textbf{Características de la Versión 1}
+        \begin{itemize}
+            \item \textbf{Alcance:} Solo edición 2026 (umbral verde $\ge 5.0$, amarillo $\ge 1.0$).
+            \item \textbf{Foco:} Fotografía puntual del año actual.
+        \end{itemize}
+
+        \vspace{0.15cm}
+        \textbf{Resultados observados:}
+        \begin{itemize}
+            \item \textcolor{green!55!black}{\textbf{Verde (8):}} Informática, IA, Matemáticas, Ing. Web, Sociología, Socio-cultural, Política y Medios.
+            \item \textcolor{orange!85!black}{\textbf{Amarillo (3):}} Psicología, Economía y Derecho.
+            \item \textcolor{red!75!black}{\textbf{Rojo (2):}} Biología y Ecología.
+        \end{itemize}
+
+        \vspace{0.1cm}
+        \scriptsize\textcolor{gristexto}{\textit{Nota:} Al ser un solo año y tener un umbral bajo, el mapa tiende a saturarse de verde en el área técnica.}
+    \end{column}
+
+\end{columns}
+
+\end{frame}
+
+% ------------------------------------------------
+% 8. MAPA 2: WEBSCI 2025--2026 (TEXTO COMPLETO EN ABIERTO)
+% ------------------------------------------------
+
+\begin{frame}{Versión 2: WebSci 2025--2026 (Texto completo en abierto)}
+
+\begin{columns}[c,onlytextwidth]
+
+    \begin{column}{0.58\textwidth}
+        \centering
+        \includegraphics[
+            width=\textwidth,
+            height=0.72\textheight,
+            keepaspectratio
+        ]{mariposa_websci_2025_2026.png}
+    \end{column}
+
+    \begin{column}{0.40\textwidth}
+        \footnotesize
+        \textbf{Características de la Versión 2}
+        \begin{itemize}
+            \item \textbf{Alcance:} PDFs descargados en abierto de 2025 + 2026 (sin \texttt{REFERENCES}, \texttt{min\_hits=3}).
+            \item \textbf{Umbrales:} Verde $\ge 25.0$, amarillo $\ge 5.0$.
+        \end{itemize}
+
+        \vspace{0.15cm}
+        \textbf{Resultados y efecto del sesgo:}
+        \begin{itemize}
+            \item \textcolor{green!55!black}{\textbf{Verde (3):}} Solo IA, Política y Gobernanza, y Medios.
+            \item \textcolor{orange!85!black}{\textbf{Amarillo (7):}} Informática, Matemáticas, Psicología, Sociología, Socio-cultural, Economía y Derecho.
+            \item \textcolor{red!75!black}{\textbf{Rojo (3):}} \textbf{Ingeniería Web} cae a rojo junto a Biología y Ecología por falta de PDFs abiertos en ese subcampo.
+        \end{itemize}
+    \end{column}
+
+\end{columns}
+
+\end{frame}
+
+% ------------------------------------------------
+% 9. MAPA 3: WEBSCI 2025--2026 (100 % DE LOS TÍTULOS)
+% ------------------------------------------------
+
+\begin{frame}{Versión 3 (Final): WebSci 2025--2026 (100 \% de los títulos)}
+
+\begin{columns}[c,onlytextwidth]
+
+    \begin{column}{0.58\textwidth}
+        \centering
+        \includegraphics[
+            width=\textwidth,
+            height=0.72\textheight,
+            keepaspectratio
+        ]{mariposa_titulos_2025_2026.png}
+    \end{column}
+
+    \begin{column}{0.40\textwidth}
+        \footnotesize
+        \textbf{Características de la Versión 3}
+        \begin{itemize}
+            \item \textbf{Alcance:} \textbf{100 \% de los artículos} de 2025 y 2026 (\texttt{min\_hits=1}; verde $\ge 15.0$, amarillo $\ge 3.0$).
+            \item \textbf{Equilibrio:} Elimina el sesgo \textit{Open Access} y supera la pérdida de datos de 2012.
+        \end{itemize}
+
+        \vspace{0.15cm}
+        \textbf{Resultados más equilibrados:}
+        \begin{itemize}
+            \item \textcolor{green!55!black}{\textbf{Verde (6):}} Informática, IA, Sociología, Socio-cultural, Política y Gobernanza, y Medios.
+            \item \textcolor{orange!85!black}{\textbf{Amarillo (5):}} Matemáticas, Ing. Web, Psicología, Economía y Derecho.
+            \item \textcolor{red!75!black}{\textbf{Rojo (2):}} Biología y Ecología.
+        \end{itemize}
+    \end{column}
+
+\end{columns}
+
+\end{frame}
+
+% ================================================
+% BLOQUE 4. COMPARACIÓN Y CONCLUSIONES
+% ================================================
+
+\section{Comparación y conclusiones}
+
+% ------------------------------------------------
+% 10. TABLA COMPARATIVA DE LOS TRES DIAGRAMAS NUEVOS
+% ------------------------------------------------
+
+\begin{frame}{Comparativa entre las tres versiones generadas (2025--2026)}
+
+\footnotesize
+Influencia de las decisiones metodológicas (cobertura, texto y umbrales) en el mapa resultante:
+
+\vspace{0.2cm}
+
+\centering
+\scriptsize
+\begin{tabular}{>{\bfseries}p{2.3cm} p{3.5cm} p{3.6cm} p{3.6cm}}
+\toprule
+Criterio & Versión 1 (WebSci 2026) & Versión 2 (25--26 Full-text) & Versión 3 (25--26 Títulos) \\
+\midrule
+Datos usados & Solo edición 2026 (muestra reducida a un año). & Texto completo de PDFs en abierto (2025 + 2026). & \textbf{100 \% de los títulos} de los \texttt{.bib} (2025 + 2026). \\[0.15cm]
+Regla y umbrales & \texttt{min\_hits=1}; Verde $\ge 5.0$, Amarillo $\ge 1.0$. & \texttt{min\_hits=3} (sin refs.); Verde $\ge 25.0$, Amarillo $\ge 5.0$. & \texttt{min\_hits=1}; Verde $\ge 15.0$, Amarillo $\ge 3.0$. \\[0.15cm]
+Ventaja principal & Visión rápida y focalizada en la última edición. & Máxima riqueza léxica dentro de cada artículo. & \textbf{Cobertura total sin sesgo} de muro de pago. \\[0.15cm]
+Limitación clave & Ventana corta; sobre-representa el bloque técnico (8 verdes). & Sesgo \textit{Open Access}: deja fuera artículos cerrados y hunde Ing. Web a rojo. & Menor densidad de palabras al analizar solo el título. \\[0.15cm]
+Disciplinas en verde & CS, IA, Mat., Ing. Web, Soc., Socio-cult., Pol., Medios. & Solo IA, Política y Gobernanza, y Medios. & \textbf{CS, IA, Sociología, Socio-cult., Política y Medios.} \\
+\bottomrule
+\end{tabular}
+
+\end{frame}
+
+% ------------------------------------------------
+% 11. COMPARATIVA FINAL: 2012 VS. 2025--2026
+% ------------------------------------------------
+
+\begin{frame}{Evolución global: Mapa de 2012 vs. Mapas de 2025--2026}
+
+\centering
+\scriptsize
+\begin{tabular}{>{\bfseries}p{2.9cm} p{5.0cm} p{5.1cm}}
+\toprule
+Dimensión & Web Science en 2012 (2009--2011) & Web Science en 2025--2026 \\
+\midrule
+Foco técnico dominante & Web Semántica (RDF, LOD), búsqueda web y \textit{social tagging}. & \textbf{LLMs e IA generativa}, modelos multimodales, auditoría de sesgos y GNNs. \\[0.12cm]
+Foco social dominante & Redes sociales tempranas (Twitter), capital social y \textit{open source}. & \textbf{Desinformación}, polarización, toxicidad, moderación y plataformas múltiples. \\[0.12cm]
+Disciplinas que crecen & Derecho y Economía estaban \textbf{ausentes (rojo)}; Medios y Socio-cultural eran parciales. & \textbf{Derecho y Economía suben a amarillo}; \textbf{Medios y Socio-cultural suben a verde}. \\[0.12cm]
+Brechas y ausencias & Política faltaba en la mariposa; Biología en rojo y Ecología en amarillo. & \textbf{Política y Gobernanza} se consolida en verde; \textbf{Biología y Ecología} quedan en rojo. \\
+\bottomrule
+\end{tabular}
+
+\vspace{0.25cm}
+
+\begin{alertblock}{Conclusión principal (2012 $\rightarrow$ 2026)}
+\footnotesize
+Web Science ha madurado desde \textbf{construir y estructurar la Web} (Web Semántica) hacia \textbf{auditar, gobernar y comprender el impacto sociotécnico} de la IA generativa y las plataformas. La brecha con Derecho, Economía y Política se ha reducido notablemente, mientras que Biología y Ecología siguen pendientes de integración real.
+\end{alertblock}
+
+\end{frame}
+
+\end{document}

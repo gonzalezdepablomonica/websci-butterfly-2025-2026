@@ -1,0 +1,284 @@
+\documentclass[12pt, a4paper]{article}
+
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[utf8]{inputenc}
+  \usepackage[T1]{fontenc}
+  \usepackage[spanish, es-nodecimaldot]{babel}
+  \usepackage{lmodern}
+\else
+  \usepackage{fontspec}
+  \usepackage[spanish, english, bidi=basic, provide=*]{babel}
+  \babelprovide[import, onchar=ids fonts]{spanish}
+  \babelfont{rm}{Noto Serif}
+\fi
+\usepackage{setspace}
+\usepackage{enumitem}
+\setlist[itemize]{label=-, leftmargin=1.2cm}
+\setlist[enumerate]{leftmargin=1.2cm}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{float}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.55em}
+\setlength{\emergencystretch}{2em}
+\onehalfspacing
+
+\begin{document}
+
+% -------------------------------------------------
+% PORTADA
+% -------------------------------------------------
+\begin{titlepage}
+    \centering
+    \vspace*{2cm}
+    {\Large \textbf{WEB SCIENCE}\par}
+    \vspace{2.2cm}
+    {\Huge \textbf{MEMORIA FINAL}\par}
+    \vspace{0.5cm}
+    {\LARGE Evolución de las líneas de investigación en Web Science (2012--2026)\par}
+    \vspace{0.4cm}
+    {\large Replicación y actualización empírica del Diagrama Mariposa sobre ACM WebSci 2025 y 2026\par}
+    \vfill
+    {\large
+    \textbf{Mónica González de Pablo}\\[0.4cm]
+    Diciembre de 2026
+    \par}
+    \vfill
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ==============================================================================
+\section{Introducción: ¿Qué es Web Science y por qué es interdisciplinar?}
+% ==============================================================================
+
+\subsection{Definición y doble propósito de Web Science}
+
+\textbf{Web Science}, nacida formalmente en 2006, parte de una premisa fundamental: la Web no es únicamente una herramienta técnica que funciona sobre la infraestructura de Internet, sino un fenómeno sociotécnico propio con dinámicas emergentes. Por ello, la disciplina persigue un doble objetivo: por un lado, \textbf{entender} cómo se comporta la Web en la actualidad a partir de la observación empírica; por otro, \textbf{diseñar} e influir en cómo debería evolucionar en el futuro para servir mejor a la sociedad.
+
+Esta naturaleza dual se manifiesta en la interacción constante entre dos escalas:
+\begin{itemize}
+    \item \textbf{Escala micro (técnica):} Comprende los protocolos, arquitecturas, enlaces y algoritmos diseñados por ingenieros e informáticos.
+    \item \textbf{Escala macro (social):} Cuando millones de personas interactúan sobre esa infraestructura, surgen fenómenos colectivos imposibles de predecir mirando únicamente el código fuente, como la viralidad, la propagación de bulos o la formación de burbujas informativas.
+\end{itemize}
+
+Tecnología y sociedad se moldean mutuamente. Un ejemplo clásico es Wikipedia, cuyo funcionamiento depende tanto de su software como de las normas sociales y de gobernanza de su comunidad de editores. Al mismo tiempo, la Web plantea equilibrios difíciles donde conviven oportunidades y riesgos: libertad de expresión frente a desinformación, personalización frente a privacidad, y crecimiento tecnológico frente a sostenibilidad.
+
+\subsection{El carácter interdisciplinar del campo}
+
+Dado que la Web entrelaza arquitectura técnica y comportamiento humano, ninguna disciplina aislada puede explicarla por completo. Un cambio en un algoritmo de recomendación provoca efectos sociales que, a su vez, exigen nuevas respuestas legales, modelos económicos distintos o rediseños técnicos. En consecuencia, Web Science articula tres grandes bloques de conocimiento:
+
+\begin{itemize}
+    \item \textbf{Área técnica y matemática:} Informática e Ingeniería Web (construcción y escalado de sistemas), Inteligencia Artificial y ciencia de datos (búsqueda, recomendación y modelos de lenguaje), y Matemáticas y ciencia de redes (estructura de conexiones entre páginas y personas).
+    \item \textbf{Ciencias sociales y humanas:} Sociología y Psicología (confianza, conducta colectiva y polarización), Economía y Medios (plataformas digitales, mercados y ecosistemas informativos), y Derecho, Política y Ética (privacidad, regulación y rendición de cuentas).
+    \item \textbf{Naturaleza y entorno:} Biología y Ecología (metáforas y dinámicas de ecosistemas digitales), sostenibilidad (impacto energético de la Web y la IA) y entornos mixtos donde conviven personas, sensores y agentes artificiales.
+\end{itemize}
+
+Como recogen los manifiestos de 2016 y 2020 (Hall, Hendler y Staab, 2016; Berendt et al., 2020), el reto actual no consiste solo en reunir a investigadores de distintas carreras, sino en lograr que combinen sus métodos para comprender, mejorar y regular la Web de forma integrada.
+
+% ==============================================================================
+\section{El mapa de investigación de 2012 (Hooper et al.)}
+% ==============================================================================
+
+\subsection{El Diagrama Mariposa como mapa de calor empírico}
+
+El \textit{Web Science Butterfly}, propuesto originalmente por Nigel Shadbolt, nació como una ilustración teórica de la visión multidisciplinar del campo. Sin embargo, hasta 2012 no existía evidencia empírica de hasta qué punto esa visión se correspondía con las investigaciones que realmente se publicaban en la conferencia \textit{WebSci}.
+
+En 2012, Hooper, Marie y Kalampokis convirtieron el diagrama en un \textbf{mapa de calor empírico} analizando los artículos publicados entre 2009 y 2011. Para ello, asignaron un código de colores a las doce disciplinas del diagrama original:
+\begin{itemize}
+    \item \textbf{Verde (muy presentes):} Informática (\textit{Computer Science}), Inteligencia Artificial, Matemáticas y Sociología.
+    \item \textbf{Amarillo (parcialmente presentes):} Ingeniería Web, Psicología, Ecología, Socio-cultural y Medios.
+    \item \textbf{Rojo (ausentes o muy infrarrepresentadas):} Derecho (\textit{Law}), Economía (\textit{Economics}) y Biología.
+\end{itemize}
+
+Al contrastar estos resultados con la taxonomía \textit{Web Science Subject Categorization} (WSSC), los autores detectaron brechas importantes: temas como \textbf{Política} y \textbf{Educación} aparecían con fuerza en los artículos, pero no tenían un espacio propio en la mariposa; la \textbf{Ciencia de Redes} quedaba relegada a un simple subtópico dentro de Matemáticas; y áreas como \textbf{Filosofía} y \textbf{Negocios} estaban completamente ausentes.
+
+\subsection{Metodología empleada en 2012 y sus limitaciones}
+
+El flujo semiautomático de Hooper et al. (2012) constó de cinco pasos:
+\begin{enumerate}
+    \item \textbf{Corpus:} Recopilaron 91 artículos de \textit{WebSci} 2009--2011, aunque solo 69 pudieron procesarse con éxito (22 no devolvieron resultados por fallos técnicos).
+    \item \textbf{Extracción de tópicos (Saffron):} Aplicaron procesamiento del lenguaje natural guiado por patrones lingüísticos de la clasificación de la ACM, obteniendo 236 términos que se filtraron a 96 presentes en más de dos artículos.
+    \item \textbf{Limpieza (Google Refine):} Corrigieron errores tipográficos, fusionaron sinónimos y descartaron palabras demasiado genéricas (como \textit{future work} o \textit{participation}), quedando \textbf{77 tópicos finales}.
+    \item \textbf{Red de coocurrencia (NodeXL):} Construyeron un grafo donde los nodos eran tópicos y las aristas representaban artículos compartidos, identificando 6 clústeres temáticos y calculando la centralidad de intermediación (\textit{betweenness centrality}) para localizar tópicos puente.
+    \item \textbf{Mapa de calor:} Asignaron manualmente los tópicos a las 12 disciplinas del diagrama para decidir qué nodos iban en verde, amarillo o rojo.
+\end{enumerate}
+
+Los propios autores reconocieron tres limitaciones clave que motivaron las mejoras de nuestra réplica actual: el \textbf{sesgo hacia Informática} introducido por usar la taxonomía ACM en Saffron, la \textbf{pérdida de 22 de los 91 artículos} del corpus, y el carácter \textbf{manual y subjetivo} (\textit{``unsophisticated''}) del paso de tópicos a colores.
+
+% ==============================================================================
+\section{Objetivo y nueva metodología de réplica (2025--2026)}
+% ==============================================================================
+
+\subsection{Objetivo del proyecto y mejoras frente a 2012}
+
+El objetivo de este proyecto es analizar cómo han evolucionado las disciplinas que publican en Web Science en los últimos catorce años, contrastando la fotografía de 2009--2011 con las ediciones más recientes (\textbf{ACM WebSci 2025} y \textbf{ACM WebSci 2026}). Para corregir las limitaciones del estudio original, se introdujeron tres cambios metodológicos:
+
+\begin{itemize}
+    \item \textbf{Sin sesgo hacia Informática:} Se sustituyó la extracción basada en la taxonomía ACM (Saffron) por un \textbf{vocabulario controlado híbrido} de 15 tópicos normalizados mediante expresiones regulares. Este vocabulario combina una base deductiva (las disciplinas de la mariposa y la WSSC) con una revisión inductiva del corpus real de 2025--2026, permitiendo que afloren con claridad disciplinas como Derecho, Economía, Medios o Política.
+    \item \textbf{Mapeo cuantitativo reproducible:} En lugar de una asignación subjetiva, cada disciplina se vincula explícitamente a sus tópicos correspondientes y recibe una puntuación numérica que combina volumen de publicación y capacidad de actuar como puente interdisciplinar:
+    \begin{equation}
+        \text{Score}(\text{disciplina}) = \sum \text{Frecuencia} + 10 \cdot \sum \text{Betweenness Centrality}
+    \end{equation}
+    El factor multiplicador $10$ equilibra la escala normalizada de la \textit{betweenness} (entre $0$ y $1$) frente a las frecuencias enteras de aparición por documento.
+    \item \textbf{Topología actualizada:} Se incorporó a la mariposa el nodo \textbf{Politics \& Governance}, cuya ausencia ya había sido señalada como una carencia en 2012.
+\end{itemize}
+
+\subsection{Pipeline técnico implementado en Python}
+
+Todo el proceso se automatizó en Python siguiendo una estructura modular de cinco fases:
+\begin{enumerate}
+    \item \textbf{Recopilación de registros:} Lectura automática de los archivos bibliográficos oficiales (\texttt{.bib}) descargados de DBLP para \textit{WebSci 2025} y \textit{WebSci 2026}, extrayendo únicamente las entradas de artículos (\texttt{@inproceedings}) con su DOI, título y año.
+    \item \textbf{Descarga y limpieza de texto (en las versiones de texto completo):} Consulta a la API gratuita de OpenAlex para localizar PDFs en acceso abierto, extracción del texto con \texttt{pypdf} y recorte automático al llegar a la sección \texttt{REFERENCES} para evitar que los títulos de la bibliografía contaminen los tópicos del artículo.
+    \item \textbf{Extracción y normalización:} Aplicación del diccionario de expresiones regulares para unificar sinónimos y variantes (por ejemplo, \textit{LLMs}, \textit{GPT-4o}, \textit{GenAI} y \textit{transformer} bajo la etiqueta \textit{LLMs \& GenAI}), contabilizando la presencia por documento.
+    \item \textbf{Red de coocurrencia y centralidad:} Construcción del grafo de coocurrencia con \texttt{NetworkX} (conectando todos los pares de tópicos que aparecen juntos en un mismo artículo) y cálculo de la \textit{betweenness centrality} normalizada.
+    \item \textbf{Generación del mapa de calor:} Cálculo del \textit{Score} por disciplina, asignación automática de color (verde, amarillo o rojo) según umbrales calibrados y renderizado del diagrama mariposa con \texttt{Matplotlib}.
+\end{enumerate}
+
+% ==============================================================================
+\section{Progresión iterativa: las tres versiones del estudio}
+% ==============================================================================
+
+Al ejecutar el pipeline sobre las actas reales de ACM, apareció un obstáculo práctico: gran parte de los artículos de la conferencia están protegidos tras un muro de pago (\textit{paywall}), por lo que la API de OpenAlex solo permite descargar los PDFs disponibles en acceso abierto. Esta limitación motivó una \textbf{progresión iterativa en tres versiones} para estudiar cómo influyen la profundidad textual y la cobertura del corpus en el mapa resultante.
+
+\subsection{Versión 1: WebSci 2026 (muestra inicial de un año)}
+
+El primer prototipo se centró exclusivamente en la edición más reciente (\textit{WebSci 2026}), con umbrales de clasificación bajos (Verde $\ge 5.0$, Amarillo $\ge 1.0$) adaptados al volumen de una sola edición.
+
+\begin{itemize}
+    \item \textbf{Resultados observados:} 8 disciplinas en verde (Informática, IA, Matemáticas, Ingeniería Web, Sociología, Socio-cultural, Política y Gobernanza, y Medios), 3 en amarillo (Psicología, Economía y Derecho) y 2 en rojo (Biología y Ecología).
+    \item \textbf{Ventaja y limitación:} Ofrece una fotografía rápida y focalizada del año actual, pero al abarcar una ventana temporal muy corta y usar un umbral bajo, el mapa tiende a saturarse de verde en el bloque técnico; además, al intentar descargar los PDFs completos, muy pocos estaban disponibles en abierto.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \framebox{\parbox{0.82\textwidth}{\centering\vspace{1.2cm}
+    \textbf{Figura 1: Diagrama Mariposa -- Versión 1 (WebSci 2026)}\\
+    \small Archivo asociado: \texttt{mariposa\_websci\_2026.png}\\
+    \footnotesize (Umbrales: Verde $\ge 5.0$, Amarillo $\ge 1.0$; 8 verdes, 3 amarillos, 2 rojos)
+    \vspace{1.2cm}}}
+    \caption{Mapa de calor disciplinar correspondiente a la Versión 1 (solo edición WebSci 2026).}
+\end{figure}
+
+\subsection{Versión 2: WebSci 2025--2026 en texto completo abierto}
+
+Para ampliar la ventana temporal y acercarse al tamaño muestral de 2009--2011, se combinaron las actas de \textbf{2025 y 2026} y se descargaron todos los PDFs en acceso abierto disponibles vía OpenAlex. Al trabajar con artículos completos de varias páginas, se exigió un mínimo de 3 menciones por tópico (\texttt{min\_hits=3}) para filtrar menciones incidentales y se elevaron los umbrales de color (Verde $\ge 25.0$, Amarillo $\ge 5.0$).
+
+\begin{itemize}
+    \item \textbf{Resultados observados:} Solo 3 disciplinas alcanzaron el verde (Inteligencia Artificial, Política y Gobernanza, y Medios), 7 quedaron en amarillo (Informática, Matemáticas, Psicología, Sociología, Socio-cultural, Economía y Derecho) y 3 cayeron a rojo (\textbf{Ingeniería Web}, Biología y Ecología).
+    \item \textbf{Ventaja y limitación:} Proporciona la máxima riqueza léxica dentro de cada artículo descargado, pero introduce un marcado \textbf{sesgo de acceso abierto}. Al quedar fuera los artículos bajo muro de pago, subcampos como Ingeniería Web pierden representación artificialmente y caen a rojo.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \framebox{\parbox{0.82\textwidth}{\centering\vspace{1.2cm}
+    \textbf{Figura 2: Diagrama Mariposa -- Versión 2 (WebSci 2025--2026, texto completo abierto)}\\
+    \small Archivo asociado: \texttt{mariposa\_websci\_2025\_2026.png}\\
+    \footnotesize (Umbrales: Verde $\ge 25.0$, Amarillo $\ge 5.0$; 3 verdes, 7 amarillos, 3 rojos)
+    \vspace{1.2cm}}}
+    \caption{Mapa de calor disciplinar correspondiente a la Versión 2 (PDFs en abierto de 2025 y 2026).}
+\end{figure}
+
+\subsection{Versión 3 (Final): WebSci 2025--2026 con el 100 \% de los títulos}
+
+Para eliminar por completo el sesgo de acceso abierto y superar la pérdida de artículos sufrida tanto en la Versión 2 como en el estudio de 2012, la versión definitiva analiza el \textbf{100 \% de los títulos} de todos los artículos registrados en los archivos \texttt{.bib} de \textit{WebSci 2025} y \textit{WebSci 2026}. Al tratarse de textos breves, se fijó \texttt{min\_hits=1} y se calibraron los umbrales a Verde $\ge 15.0$ y Amarillo $\ge 3.0$.
+
+\begin{itemize}
+    \item \textbf{Resultados observados:} Se obtiene el mapa más equilibrado y representativo de la conferencia: 6 disciplinas en verde (Informática, Inteligencia Artificial, Sociología, Socio-cultural, Política y Gobernanza, y Medios), 5 en amarillo (Matemáticas, Ingeniería Web, Psicología, Economía y Derecho) y 2 en rojo (Biología y Ecología).
+    \item \textbf{Ventaja y limitación:} Garantiza cobertura total sin sesgo de muro de pago y una replicabilidad instantánea, aunque a cambio dispone de menor densidad de palabras por documento que el análisis de texto completo.
+\end{itemize}
+
+\begin{figure}[H]
+    \centering
+    \framebox{\parbox{0.82\textwidth}{\centering\vspace{1.2cm}
+    \textbf{Figura 3: Diagrama Mariposa -- Versión 3 Final (WebSci 2025--2026, 100 \% títulos)}\\
+    \small Archivo asociado: \texttt{mariposa\_titulos\_2025\_2026.png}\\
+    \footnotesize (Umbrales: Verde $\ge 15.0$, Amarillo $\ge 3.0$; 6 verdes, 5 amarillos, 2 rojos)
+    \vspace{1.2cm}}}
+    \caption{Mapa de calor disciplinar final obtenido a partir del 100 \% de los títulos de WebSci 2025--2026.}
+\end{figure}
+
+\subsection{Comparativa metodológica entre las tres versiones}
+
+La Tabla~\ref{tab:comparativa_versiones} resume las diferencias en la construcción de los tres diagramas y cómo cada decisión metodológica afecta al resultado final.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}p{2.5cm} X X X}
+\toprule
+Criterio & Versión 1 (WebSci 2026) & Versión 2 (25--26 Full-text) & Versión 3 (25--26 Títulos) \\
+\midrule
+Datos usados & Solo edición 2026 (muestra de un año). & Texto completo de PDFs en abierto (2025 + 2026). & \textbf{100 \% de los títulos} de ambos \texttt{.bib} (2025 + 2026). \\[0.15cm]
+Regla y umbrales & \texttt{min\_hits=1}; Verde $\ge 5.0$, Amarillo $\ge 1.0$. & \texttt{min\_hits=3} (sin refs.); Verde $\ge 25.0$, Amarillo $\ge 5.0$. & \texttt{min\_hits=1}; Verde $\ge 15.0$, Amarillo $\ge 3.0$. \\[0.15cm]
+Ventaja principal & Visión rápida y focalizada en la última edición. & Máxima riqueza léxica dentro de cada artículo. & \textbf{Cobertura total sin sesgo} de muro de pago. \\[0.15cm]
+Limitación clave & Ventana corta; sobre-representa el bloque técnico (8 verdes). & Sesgo \textit{Open Access}: deja fuera artículos cerrados y hunde Ing. Web a rojo. & Menor densidad de palabras al analizar solo el título. \\[0.15cm]
+Disciplinas en verde & CS, IA, Mat., Ing. Web, Soc., Socio-cult., Pol., Medios. & Solo IA, Política y Gobernanza, y Medios. & \textbf{CS, IA, Sociología, Socio-cult., Política y Medios.} \\
+\bottomrule
+\end{tabularx}
+\caption{Comparativa de las tres versiones metodológicas desarrolladas para WebSci 2025--2026.}
+\label{tab:comparativa_versiones}
+\end{table}
+
+% ==============================================================================
+\section{Evolución de las líneas de investigación: 2012 vs. 2025--2026}
+% ==============================================================================
+
+Al contrastar el mapa empírico de Hooper et al. (2009--2011) con los resultados de la versión final de 2025--2026, se observan transformaciones profundas tanto en el objeto de estudio como en el equilibrio entre disciplinas (Tabla~\ref{tab:evolucion_2012_2026}).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{>{\bfseries}p{3.0cm} X X}
+\toprule
+Dimensión & Web Science en 2012 (2009--2011) & Web Science en 2025--2026 \\
+\midrule
+Foco técnico dominante & Web Semántica (RDF, Linked Open Data), búsqueda web y \textit{social tagging}. & \textbf{LLMs e IA generativa}, modelos multimodales, auditoría de sesgos y redes neuronales de grafos (GNNs). \\[0.15cm]
+Foco social dominante & Redes sociales tempranas (Twitter), capital social y \textit{open source}. & \textbf{Desinformación}, polarización, toxicidad, moderación de contenidos y dinámicas multiplataforma. \\[0.15cm]
+Disciplinas que crecen & Derecho y Economía estaban \textbf{ausentes (rojo)}; Medios y Socio-cultural eran parciales (amarillo). & \textbf{Derecho y Economía suben a amarillo}; \textbf{Medios y Socio-cultural suben a verde}. \\[0.15cm]
+Brechas y ausencias & Política faltaba en la mariposa; Biología en rojo y Ecología en amarillo. & \textbf{Política y Gobernanza} se consolida en verde; \textbf{Biología y Ecología} permanecen en rojo. \\
+\bottomrule
+\end{tabularx}
+\caption{Evolución de las líneas de investigación en Web Science entre 2012 y 2025--2026.}
+\label{tab:evolucion_2012_2026}
+\end{table}
+
+En términos generales, el cambio más llamativo es el desplazamiento del centro de gravedad de la comunidad: hace catorce años el esfuerzo principal se concentraba en \textbf{construir y estructurar la Web} (estándares semánticos, datos enlazados y recuperación de información), mientras que en 2025--2026 el foco se ha movido hacia \textbf{auditar, gobernar y comprender el impacto sociotécnico} de las grandes plataformas y de la inteligencia artificial generativa.
+
+% ==============================================================================
+\section{Conclusiones}
+% ==============================================================================
+
+A partir de la replicación empírica realizada sobre las actas de \textit{ACM WebSci 2025} y \textit{2026}, se extraen tres conclusiones principales:
+
+\begin{enumerate}
+    \item \textbf{Madurez interdisciplinar real:} La brecha que en 2012 separaba a la informática de las ciencias sociales, jurídicas y económicas se ha reducido notablemente. \textit{Medios}, \textit{Socio-cultural} y el nuevo nodo de \textit{Política y Gobernanza} ocupan hoy un papel central (verde), mientras que \textit{Derecho} y \textit{Economía} han dejado de estar ausentes (pasando de rojo a amarillo). Sin embargo, \textit{Biología} y \textit{Ecología} siguen sin consolidarse como líneas propias dentro de la conferencia.
+    \item \textbf{Compromiso entre profundidad y cobertura:} La progresión en tres versiones demuestra que, en conferencias con acceso restringido, el análisis de texto completo en abierto ofrece gran riqueza léxica pero distorsiona la foto global por sesgo de disponibilidad. Combinarlo con un análisis del 100 \% de los títulos permite obtener una radiografía completa y sin sesgos.
+    \item \textbf{Valor de un método cuantitativo y reproducible:} Sustituir la clasificación manual de 2012 por un vocabulario controlado híbrido y una fórmula explícita basada en frecuencia y \textit{betweenness centrality} convierte al Diagrama Mariposa en una herramienta transparente, auditable y fácilmente actualizable en futuras ediciones de WebSci.
+\end{enumerate}
+
+% ==============================================================================
+\section*{Referencias}
+% ==============================================================================
+\addcontentsline{toc}{section}{Referencias}
+
+\begin{itemize}
+    \item Berendt, B., Gandon, F., Halford, S., Hall, W., Hendler, J., Kinder-Kurlanda, K. E., Ntoutsi, E., Staab, S., \& Tiropanis, T. (2020). \textit{Web Futures: Inclusive, Intelligent, Sustainable. The 2020 Manifesto for Web Science}. Dagstuhl Manifesto.
+    \item Berners-Lee, T., Hall, W., Hendler, J., Shadbolt, N., \& Weitzner, D. J. (2006). Creating a Science of the Web. \textit{Science}, 313(5788), 769--771.
+    \item Hall, W., Hendler, J., \& Staab, S. (2016). \textit{A Manifesto for Web Science @10}.
+    \item Hendler, J., Shadbolt, N., Hall, W., Berners-Lee, T., \& Weitzner, D. (2008). Web Science: An Interdisciplinary Approach to Understanding the Web. \textit{Communications of the ACM}, 51(7), 60--69.
+    \item Hooper, C. J., Marie, N., \& Kalampokis, E. (2012). Dissecting the Butterfly: Representation of Disciplines Publishing at the Web Science Conference Series. En \textit{Proceedings of the 4th Annual ACM Web Science Conference (WebSci '12)}.
+    \item Shadbolt, N. \textit{What Is Web Science?} Web Science Trust.
+    \item Vafopoulos, M. (2010). Web Science Subject Categorization (WSSC). En \textit{Proceedings of WebSci '10}.
+\end{itemize}
+
+\end{document}

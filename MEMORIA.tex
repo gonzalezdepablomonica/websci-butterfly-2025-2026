@@ -19,9 +19,9 @@
 \setlist[enumerate]{leftmargin=1.2cm}
 \usepackage{amsmath}
 \usepackage{amssymb}
-\usepackage{graphicx}   % <-- AÑADIDO para cargar imágenes
+\usepackage{graphicx}
 \usepackage{booktabs}
-\usepackage{xltabular}  % <-- AÑADIDO para tablas multipágina fluidas (sustituye a tabularx)
+\usepackage{xltabular}
 \usepackage{array}
 \usepackage{float}
 \usepackage{xcolor}
@@ -145,6 +145,19 @@ Todo el proceso se automatizó en Python siguiendo una estructura modular de cin
     \item \textbf{Generación del mapa de calor:} Cálculo del \textit{Score} por disciplina, asignación automática de color (verde, amarillo o rojo) según umbrales calibrados y renderizado del diagrama mariposa con \texttt{Matplotlib}.
 \end{enumerate}
 
+\subsection{Diseño y origen del vocabulario controlado (\texttt{NORMALIZATION\_MAP})}
+
+El diccionario \texttt{NORMALIZATION\_MAP} constituye el núcleo semántico del pipeline, ya que sustituye tanto la extracción automática con Saffron como la limpieza manual con Google Refine del estudio de 2012. Su construcción siguió un \textbf{enfoque metodológico híbrido} en dos fases:
+
+\begin{itemize}
+    \item \textbf{Fase deductiva (marco teórico):} Se definieron 15 tópicos canónicos a partir de las doce disciplinas del Diagrama Mariposa original, la taxonomía WSSC (Vafopoulos, 2010) y el nodo incorporado de \textit{Politics \& Governance}. Esto garantiza cobertura equilibrada entre el área técnica y las ciencias sociales, jurídicas y económicas, eliminando el sesgo computacional de la clasificación ACM.
+    \item \textbf{Fase inductiva (revisión del corpus):} Se inspeccionaron los títulos y textos reales de \textit{ACM WebSci 2025} y \textit{2026} para incorporar terminología emergente y plataformas concretas que no existían en 2012 (como \texttt{gpt-4o}, \texttt{agentic ai}, \texttt{grokipedia}, \texttt{friend.tech}, \texttt{meme coin}, \texttt{rug pull} o \texttt{anti-trans}).
+\end{itemize}
+
+Desde el punto de vista técnico, cada patrón se diseñó sobre texto convertido previamente a minúsculas (\texttt{text.lower()}) empleando operadores estándar de expresiones regulares: alternancia (\texttt{|}) para agrupar sinónimos y variantes bajo una misma etiqueta, cuantificadores opcionales (\texttt{?}) para capturar singulares y plurales (por ejemplo, \texttt{large language models?}), y escape de caracteres especiales cuando forman parte de un nombre propio (como \texttt{friend\textbackslash.tech}). Además, el diccionario evolucionó entre iteraciones: la versión inicial (solo 2026) se amplió al incorporar las actas de 2025 para recoger fenómenos específicos de esa edición (criptoactivos, redes neuronales de grafos, censura y plataformas como TikTok, Discord o Twitch).
+
+El código fuente completo de las distintas versiones, el diccionario íntegro de expresiones regulares y la documentación técnica detallada del proyecto se encuentran disponibles en el repositorio de GitHub (\url{https://github.com/gonzalezdepablomonica/websci-butterfly-2025-2026}).
+
 % ==============================================================================
 \section{Progresión iterativa: las tres versiones del estudio}
 % ==============================================================================
@@ -191,6 +204,15 @@ Para eliminar por completo el sesgo de acceso abierto y superar la pérdida de a
     \item \textbf{Resultados observados:} Se obtiene el mapa más equilibrado y representativo de la conferencia: 6 disciplinas en verde (Informática, Inteligencia Artificial, Sociología, Socio-cultural, Política y Gobernanza, y Medios), 5 en amarillo (Matemáticas, Ingeniería Web, Psicología, Economía y Derecho) y 2 en rojo (Biología y Ecología).
     \item \textbf{Ventaja y limitación:} Garantiza cobertura total sin sesgo de muro de pago y una replicabilidad instantánea, aunque a cambio dispone de menor densidad de palabras por documento que el análisis de texto completo.
 \end{itemize}
+
+Antes de proyectar las puntuaciones sobre el diagrama mariposa, la Figura~\ref{fig:grafo_v3} muestra la red de coocurrencia resultante sobre el 100 \% de los títulos, donde el tamaño de cada nodo refleja su frecuencia y la escala de color indica su \textit{betweenness centrality} (nodos puente entre comunidades temáticas). A partir de esta estructura y de las frecuencias acumuladas se obtiene el mapa de calor definitivo (Figura~\ref{fig:mariposa_v3}).
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.85\textwidth]{red_coocurrencia_titulos_2025_2026.png}
+    \caption{Red de coocurrencia de tópicos y centralidad de intermediación (\textit{betweenness centrality}) sobre el 100 \% de los títulos de WebSci 2025--2026.}
+    \label{fig:grafo_v3}
+\end{figure}
 
 \begin{figure}[H]
     \centering
@@ -291,7 +313,7 @@ A partir de la replicación empírica realizada sobre las actas de \textit{ACM W
     \item Berendt, B., Gandon, F., Halford, S., Hall, W., Hendler, J., Kinder-Kurlanda, K. E., Ntoutsi, E., Staab, S., \& Tiropanis, T. (2020). \textit{Web Futures: Inclusive, Intelligent, Sustainable. The 2020 Manifesto for Web Science}. Dagstuhl Manifesto.
     \item Berners-Lee, T., Hall, W., Hendler, J., Shadbolt, N., \& Weitzner, D. J. (2006). Creating a Science of the Web. \textit{Science}, 313(5788), 769--771.
     \item Hall, W., Hendler, J., \& Staab, S. (2016). \textit{A Manifesto for Web Science @10}.
-    \item Hendler, J., Shadbolt, N., Hall, W., Berners-Lee, T., \& Weitzner, D. (2008). Web Science: An Interdisciplinary Approach to Understanding the Web. \textit{Communications of the ACM}, 51(7), 60--69.
+    \item Hendler, J., Shadbolt, N., Hall, W., Berners-Lee, T., \& Weitzner, D. J. (2008). Web Science: An Interdisciplinary Approach to Understanding the Web. \textit{Communications of the ACM}, 51(7), 60--69.
     \item Hooper, C. J., Marie, N., \& Kalampokis, E. (2012). Dissecting the Butterfly: Representation of Disciplines Publishing at the Web Science Conference Series. En \textit{Proceedings of the 4th Annual ACM Web Science Conference (WebSci '12)}.
     \item Shadbolt, N. \textit{What Is Web Science?} Web Science Trust.
     \item Vafopoulos, M. (2010). Web Science Subject Categorization (WSSC). En \textit{Proceedings of WebSci '10}.
